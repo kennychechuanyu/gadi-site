@@ -34,6 +34,11 @@ speakers:
     photo: "/images/speakers/lee-jessica.jpg"
     bio: >-
       Jessica Lee is a Senior Lecturer in the School of Psychology at the University of Sydney. Her research examines how “high-level” cognitive processes, such as reasoning and rule use, interact with “low-level” associative learning. It aims to uncover general learning principles that translate from animals to humans and from the laboratory to the real world. Her current work focuses on individual differences in the processes underlying fear generalization, with the goal of explaining why some people overgeneralize fear. Her research has been recognized with an ARC Discovery Early Career Researcher Award and an APS Rising Star Award. She is a Fellow of the Psychonomic Society and a former Co-Convenor of the Australian Learning Group.
+  - name: "Dieuwke Hupkes"
+    institution: "Meta"
+    photo: "/images/speakers/hupkes-dieuwke.jpg"
+    bio: >-
+      Dieuwke Hupkes is employed as a research scientist at Meta, where she works on understanding and evaluating language models, focusing specifically on topics such as compositionality, generalization and multilinguality. She obtained her PhD, in which she studied hierarchy and compositionality in neural language models, at the University of Amsterdam.
   - name: "Charley Wu"
     institution: "TU Darmstadt"
     photo: "/images/speakers/wu-charley.jpg"
@@ -68,6 +73,7 @@ programme:
     kind: talk
     field: "Artificial intelligence and machine learning"
     short: "AI and machine learning"
+    speaker: "Dieuwke Hupkes"
   - time: "16:30–17:10"
     kind: talk
     field: "Integrative perspective"
