@@ -60,10 +60,6 @@ const rows = (data.programme ?? []).map((row) => {
 });
 const talks = rows.filter((r) => r.kind === "talk");
 const numberWords = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-const talkSummary =
-  talks.length > 0
-    ? `${numberWords[talks.length] ?? talks.length} talks${rows.some((r) => r.kind === "discussion") ? ", then a discussion with all speakers" : ""}`
-    : "";
 const questionCount = data.questions?.length ?? 0;
 const questionsHeading = `${numberWords[questionCount] ?? questionCount} questions for every talk`;
 const initialsOf = (name: string) =>
@@ -126,6 +122,7 @@ const jsonLd = {
         performer: speakers.map((s) => ({
           "@type": "Person",
           name: s.name,
+          ...(s.website ? { url: s.website } : {}),
           affiliation: { "@type": "Organization", name: s.institution },
         })),
       }
@@ -290,7 +287,6 @@ const jsonLd = {
         <div class="container-site relative pb-16 pt-14 lg:pb-24 lg:pt-16">
           <div class="mb-10 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 lg:mb-12">
             <h2 id="speakers-heading" class="label-caps text-violet-400">Speakers</h2>
-            <p class="font-body text-sm text-lav-300">{talkSummary}.</p>
           </div>
 
           <ol class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
@@ -494,8 +490,8 @@ const jsonLd = {
                   {r.kind === "discussion" && (
                     <div class="discussion">
                       <p class="row-label text-violet-400">
-                        {r.with ? `With ${r.with.toLowerCase()}` : "Discussion"}
-                        {r.minutes && <span class="text-lav-400 md:hidden">· {r.minutes} min</span>}
+                        {r.with && `With ${r.with.toLowerCase()}`}
+                        {r.minutes && <span class="text-lav-400 md:hidden">{r.with && "· "}{r.minutes} min</span>}
                         <span class="now-badge">Now</span>
                       </p>
                       <h3 class="mt-1.5 font-display text-[1.85rem] font-semibold leading-tight text-lav md:text-[2.1rem]">{r.title ?? "Discussion"}</h3>
